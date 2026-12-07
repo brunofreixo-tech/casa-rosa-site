@@ -22,6 +22,15 @@ Export do ChatGPT Sites em 22/10/2026 (`Casa_Rosa_site_export_portatil.zip`). O 
 
 - Analytics: Umami Cloud (sem cookies, sem banner LGPD), só conta visitas em `casarosasp.com.br` (`data-domains`). Cliques são contados por `data-umami-event` nos links: `whatsapp-grade`, `whatsapp-oficina`, `whatsapp-mindfulness`, `whatsapp-contato`, `whatsapp-rodape`, `instagram-contato`, `instagram-rodape`. Link novo de WhatsApp ou Instagram deve levar o atributo.
 
+## Grade de aulas a partir do EVO
+
+- `site/_sync/evo-sync.php` busca a agenda no EVO (`GET /api/v1/activities/schedule`, semana atual e seguinte) e grava `data/grade.json` só com campos públicos: data, horário, técnica, primeiro nome da professora, vagas e situação.
+- Roda pelo cron da Hostinger, de hora em hora das 8h às 20h; a semana seguinte só às 8h e às 14h. São cerca de 15 chamadas por dia, dentro do limite da API Plus (100/dia, 1.000/mês). Trava de 40 chamadas por dia.
+- O token fica em `evo-config.php`, **fora** do `public_html` e fora do Git (modelo em `docs/evo-config.exemplo.php`). A pasta `_sync/` é bloqueada para a web e o script só roda pela linha de comando.
+- Se a API falhar, o `grade.json` anterior é mantido; semana vinda vazia também é ignorada, salvo com `--force` (casa fechada). Log mensal em `_sync/log/`.
+- O deploy por FTP não envia nem apaga `data/`, `_sync/estado.json` e `_sync/log/`, que são gerados no servidor.
+- Testes sem rede nem token: `bash tests/test-sync.sh` (fixtures no formato da API e um servidor falso da EVO).
+
 ## Testar localmente
 
 ```sh

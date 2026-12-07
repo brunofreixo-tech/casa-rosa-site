@@ -27,3 +27,6 @@ jobs:
             **/.git*/**
             **/.DS_Store
             assets/_nao-usados/**
+            data/**
+            _sync/estado.json
+            _sync/log/**
