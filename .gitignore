@@ -2,3 +2,8 @@
 *.zip
 .env
 .openai/
+
+# gerados no servidor pelo robô da EVO
+site/data/
+site/_sync/estado.json
+site/_sync/log/
